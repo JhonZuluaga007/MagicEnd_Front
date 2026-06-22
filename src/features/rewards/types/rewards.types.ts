@@ -21,6 +21,12 @@ export interface DailyCheckinResponse {
   newStreak: number;
 }
 
+export interface PointsSummaryResponse {
+  totalPoints: number;
+  level: number;
+  nextLevelAt: number | null;
+}
+
 export interface ApiErrorBody {
   message: string;
   code: string;
