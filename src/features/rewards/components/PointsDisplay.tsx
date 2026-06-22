@@ -1,9 +1,9 @@
 "use client";
 
-import { usePointsSummary } from "@/features/rewards/hooks/usePointsSummary";
+import { usePointsSummaryContext } from "@/features/rewards/context/PointsSummaryContext";
 
 export function PointsDisplay() {
-  const { status, data } = usePointsSummary();
+  const { status, data } = usePointsSummaryContext();
 
   if (status !== "success" || !data) return null;
 
