@@ -7,9 +7,11 @@ import { useCheckinStatus } from "@/features/rewards/hooks/useCheckinStatus";
 import { useDailyCheckin } from "@/features/rewards/hooks/useDailyCheckin";
 import { CheckinStatusPanel } from "@/features/rewards/components/CheckinStatusPanel";
 import { ClaimButton } from "@/features/rewards/components/ClaimButton";
+import { LevelProgressBar } from "@/features/rewards/components/LevelProgressBar";
 import { StatusMessage } from "@/components/ui/StatusMessage";
 import { FullPageSpinner } from "@/components/ui/Spinner";
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { usePointsSummaryContext } from "@/features/rewards/context/PointsSummaryContext";
 
 export default function DailyLoginPage() {
   return (
@@ -23,12 +25,14 @@ function DailyLoginContent() {
   const { user } = useAuth();
   const { status: fetchStatus, data, error: fetchError, refetch } = useCheckinStatus();
   const { status: claimStatus, result, error: claimError, claim } = useDailyCheckin();
+  const { data: summaryData, refetch: refetchSummary } = usePointsSummaryContext();
 
   useEffect(() => {
     if (claimStatus === "success") {
       refetch();
+      refetchSummary();
     }
-  }, [claimStatus, refetch]);
+  }, [claimStatus, refetch, refetchSummary]);
 
   const alreadyClaimed =
     data?.hasCheckedInToday === true || claimStatus === "success";
@@ -39,7 +43,13 @@ function DailyLoginContent() {
         <Link href="/" className="hover:text-slate-300 transition-colors">
           Rewards
         </Link>
-        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <svg
+          className="h-4 w-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth={2}
+        >
           <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
         </svg>
         <span className="text-slate-300">Daily Login Bonus</span>
@@ -98,6 +108,15 @@ function DailyLoginContent() {
               isDisabled={alreadyClaimed || claimStatus === "loading"}
               alreadyClaimed={alreadyClaimed}
             />
+          </div>
+        )}
+
+        {summaryData && (
+          <div className="pt-2 border-t border-brand-dark-border">
+            <p className="mb-3 text-xs font-medium uppercase tracking-wider text-slate-500">
+              Your Progress
+            </p>
+            <LevelProgressBar data={summaryData} />
           </div>
         )}
       </div>
