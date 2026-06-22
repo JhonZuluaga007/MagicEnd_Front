@@ -2,6 +2,7 @@ import { fetcher } from "@/lib/api/fetcher";
 import type {
   CheckinStatusResponse,
   DailyCheckinResponse,
+  PointsSummaryResponse,
 } from "@/features/rewards/types/rewards.types";
 
 const BASE_URL = "/api/user/points";
@@ -14,4 +15,7 @@ export const userApiService = {
     fetcher<DailyCheckinResponse>(`${BASE_URL}/daily-checkin`, {
       method: "POST",
     }),
+
+  getPointsSummary: (): Promise<PointsSummaryResponse> =>
+    fetcher<PointsSummaryResponse>(`${BASE_URL}/summary`),
 };
