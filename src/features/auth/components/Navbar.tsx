@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { PointsDisplay } from "@/features/rewards/components/PointsDisplay";
 
 function truncateAddress(address: string): string {
   return `${address.slice(0, 6)}...${address.slice(-4)}`;
@@ -30,6 +31,7 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           {isAuthenticated && user ? (
             <>
+              <PointsDisplay />
               <div className="hidden sm:flex items-center gap-2 rounded-full border border-brand-dark-border bg-brand-dark-card px-3 py-1.5">
                 <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span className="text-xs font-mono text-slate-300">
